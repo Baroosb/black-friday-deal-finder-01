@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealVerdict — Black Friday deals, checked and graded</title>
+<meta name="description" content="39 Black Friday and Cyber Monday deals found and price-checked on Friday 27 November 2026, each graded: true low, strong, routine or inflated.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark">DV</span>
+      <span class="brand-text">Deal<em>Verdict</em></span>
+    </a>
+    <p class="masthead-tag">Black Friday deals, checked and graded — no fake discounts survive.</p>
+    <div class="masthead-stats" id="masthead-stats"></div>
+  </div>
+</header>
+
+<main id="home-view">
+  <section class="controls" aria-label="Search and filters">
+    <div class="controls-row">
+      <label class="search-box">
+        <span class="search-label">Search deals</span>
+        <input id="search-input" type="search" placeholder="Try “OLED”, “Dyson”, “AirPods”…" autocomplete="off">
+      </label>
+      <label class="select-box">
+        <span class="search-label">Store</span>
+        <select id="store-select"></select>
+      </label>
+      <label class="select-box">
+        <span class="search-label">Discount at least</span>
+        <select id="discount-select">
+          <option value="0">Any discount</option>
+          <option value="25">25% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label class="select-box">
+        <span class="search-label">Verdict</span>
+        <select id="verdict-select"></select>
+      </label>
+      <label class="select-box">
+        <span class="search-label">Sort</span>
+        <select id="sort-select">
+          <option value="score">Best deals first</option>
+          <option value="discount">Biggest discount</option>
+          <option value="price-low">Lowest price</option>
+          <option value="price-high">Highest price</option>
+          <option value="savings">Most dollars saved</option>
+        </select>
+      </label>
+    </div>
+    <nav class="category-chips" id="category-chips" aria-label="Categories"></nav>
+    <p class="results-line" id="results-line" role="status"></p>
+  </section>
+
+  <section class="compare-strip" id="compare-strip" aria-label="Same product, several stores"></section>
+
+  <section class="deal-grid" id="deal-grid" aria-label="Deals"></section>
+  <p class="empty-note" id="empty-note" hidden>No deals match that combination. Loosen a filter — the good stuff is still here.</p>
+</main>
+
+<main id="deal-view" hidden></main>
+
+<footer class="colophon">
+  <div class="colophon-inner">
+    <h2>How we check</h2>
+    <p>Every deal on this page was found and price-checked by our agent on <strong>Friday 27 November 2026</strong>,
+    on the store's own product page or in a named deals source that lists the store and both prices. Each card says
+    when its price was checked and where it was read. The verdict grades the <em>evidence</em>, not the percentage:
+    a 79% cut on a fantasy anchor price is graded INFLATED, and a 9% cut on a launch-year console is graded STRONG.
+    The score blends discount depth with that evidence, so “Best deals first” is a shopper's order, not a
+    percentage contest. Prices move fast on Black Friday weekend — a price here was true when checked, and the
+    store link always shows the live one.</p>
+    <p class="colophon-fine">DealVerdict is an independent deal finder. Store names belong to their owners; links go to the stores, and we earn nothing from them.</p>
+  </div>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
