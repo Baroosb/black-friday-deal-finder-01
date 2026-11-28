@@ -5,9 +5,10 @@
 
 import { CATEGORIES, DEALS, STORES, VERDICTS } from "./deals.js";
 import { EMPTY_FILTERS, applyFilters, describeFilters, filtersFromUrl } from "./filters.js";
-import { compareStripHtml, dealCardHtml, detailHtml, mastheadStatsHtml } from "./render.js";
+import { compareStripHtml, dealCardHtml, detailHtml, heroDealHtml, mastheadStatsHtml } from "./render.js";
 
 const els = {
+  hero: document.getElementById("hero-deal"),
   stats: document.getElementById("masthead-stats"),
   search: document.getElementById("search-input"),
   store: document.getElementById("store-select"),
@@ -41,6 +42,8 @@ function buildControls() {
   els.sort.value = filters.sort;
   els.discount.value = String(filters.minDiscount);
   els.stats.innerHTML = mastheadStatsHtml(DEALS);
+  const topDeal = DEALS.reduce((best, deal) => (deal.score > best.score ? deal : best), DEALS[0]);
+  els.hero.innerHTML = heroDealHtml(topDeal);
 }
 
 function renderHome() {
